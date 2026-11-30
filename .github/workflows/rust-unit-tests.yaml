@@ -1,0 +1,37 @@
+# This workflow will test a Rust project
+# See also: https://docs.github.com/en/actions/tutorials/build-and-test-code/rust
+
+name: Unit tests with Rust
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'example-rust/**'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'example-rust/**'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+    # step 1 - clone project
+    - name: Checkout the repository
+      uses: actions/checkout@v7
+
+    # step 2 - provide Rust toolchain
+    - name: Set up Rust
+      uses: dtolnay/rust-toolchain@stable
+
+    # step 3 - cache Rust dependencies
+    - name: Cache Rust dependencies
+      uses: Swatinem/rust-cache@v2
+      with:
+        workspaces: example-rust
+
+    # step 4 - run tests
+    - name: Test with Cargo
+      working-directory: example-rust
+      run: cargo test
